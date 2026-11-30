@@ -8,7 +8,7 @@ import { NS } from '../src/lib/constants.mjs';
 import { eggIcon, hasGlow } from '../src/lib/texture.mjs';
 import { initial, step } from '../src/lib/sea.mjs';
 import { armorTexture, GUNS, RUM, SWORDS, TREASURE } from '../src/items.mjs';
-import { cannon, FLAGS, GUNNERY, SHIPS, SHOTS } from '../src/vessels.mjs';
+import { cannon, FLAGS, GUNNERY, SHIPS } from '../src/vessels.mjs';
 import { CAMP, campLayout, CHEST_TABLES, SHIP, shipLayout } from '../src/structures.mjs';
 import { javaTemplate } from './structure.mjs';
 
@@ -313,7 +313,6 @@ export async function buildJava({ creatures, models, items, hats, recipes, langs
     await writeGeo(t.id);
     await write(join(D, 'loot_table', 'entities', `${t.id}.json`), lootTable([{ item: `${NS}:${t.id}`, min: 1, max: 1, chance: 1 }]));
   }
-  for (const t of SHOTS) await writeGeo(t.id);
 
   for (const item of items) {
     await write(join(A, 'textures', 'item', `${item.id}.png`), item.icon);

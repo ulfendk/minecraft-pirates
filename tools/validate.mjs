@@ -234,11 +234,11 @@ for (const [id, j] of customItems) {
   if (!lang.has(`item.${id}.name`)) err(`${id}: missing lang key item.${id}.name`);
 }
 
-// Every starknights: item referenced in an item field must exist.
+// Every pirates: item referenced in an item field must exist.
 const ITEM_KEYS = new Set(['item', 'spawn_item', 'input', 'output', 'items', 'breed_items', 'name']);
 function itemRefs(node, key, out) {
   if (typeof node === 'string') {
-    if (ITEM_KEYS.has(key) && node.startsWith('starknights:')) out.push(node);
+    if (ITEM_KEYS.has(key) && node.startsWith('pirates:')) out.push(node);
   } else if (Array.isArray(node)) {
     for (const v of node) itemRefs(v, key, out);
   } else if (node && typeof node === 'object') {

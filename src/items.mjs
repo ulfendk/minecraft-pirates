@@ -512,7 +512,7 @@ export const recipes = [
   shapeless('lead_shot', ['iron_nugget', 'iron_nugget', 'gunpowder', 'paper'], { count: 4 }),
   shaped('cannon', ['  B', 'III', 'L L'], { B: 'iron_block', I: 'iron_ingot', L: 'oak_log' }),
   shaped('cannonball', [' I ', 'IGI', ' I '], { I: 'iron_ingot', G: 'gunpowder' }, { count: 4 }),
-  shapeless('chain_shot', [own('cannonball'), own('cannonball'), 'chain'], { count: 2 }),
+  shapeless('chain_shot', [own('cannonball'), own('cannonball'), 'iron_ingot'], { count: 2 }),
   shaped('rowboat', ['S S', 'PPP'], { S: 'stick', P: 'oak_planks' }),
   shaped('pirate_sloop', [' W ', 'IWI', 'PPP'], { W: 'white_wool', I: 'iron_ingot', P: 'oak_planks' }),
   shaped('pirate_galleon', ['WWW', 'CBC', 'LLL'], { W: 'black_wool', C: own('cannon'), B: own('pirate_sloop'), L: 'dark_oak_log' }),

@@ -8,12 +8,12 @@ import { build } from './build.mjs';
 import { render, sheet } from './render.mjs';
 import { items } from '../src/items.mjs';
 import { itemName, LANGUAGES, NAMES, STRINGS } from '../src/i18n.mjs';
-import { speeder } from '../src/machines.mjs';
+import { cannon, FLAGS, SHIPS } from '../src/vessels.mjs';
 import { FILE_NAME as F } from '../src/lib/constants.mjs';
 
 const OUT = 'build/site';
 const RP = 'build/resource_pack';
-const repo = process.env.GITHUB_REPOSITORY ?? process.env.SITE_REPO ?? 'ulfendk/minecraft-star-knights';
+const repo = process.env.GITHUB_REPOSITORY ?? process.env.SITE_REPO ?? 'ulfendk/minecraft-pirates';
 const [owner, name] = repo.split('/');
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -33,15 +33,18 @@ const { creatures, models, version } = await build({ quiet: true });
 await mkdir(join(OUT, 'img', 'beings'), { recursive: true });
 await mkdir(join(OUT, 'img', 'items'), { recursive: true });
 
-// Every being at the same scale, standing on the ground, and the speeder bike.
+// Every being at the same scale, standing on the ground, plus the ships, the cannon and the flags.
 for (const m of creatures) {
   const { geo, texture } = models[m.id];
-  await writeFile(join(OUT, 'img', 'beings', `${m.id}.png`), render(geo.geometry, texture, { yaw: 35, size: 320, scale: m.size[1] > 3 ? 4.1 : 7, floor: true }));
+  await writeFile(join(OUT, 'img', 'beings', `${m.id}.png`), render(geo.geometry, texture, { yaw: 35, size: 320, scale: m.size[1] < 1 ? 14 : 7, floor: true }));
 }
-await writeFile(join(OUT, 'img', 'speeder.png'), render(models[speeder.id].geo.geometry, models[speeder.id].texture, { yaw: 120, pitch: 15, size: 480 }));
+await mkdir(join(OUT, 'img', 'ships'), { recursive: true });
+for (const s of SHIPS) await writeFile(join(OUT, 'img', 'ships', `${s.id}.png`), render(models[s.id].geo.geometry, models[s.id].texture, { yaw: 130, pitch: 18, size: 480 }));
+await writeFile(join(OUT, 'img', 'cannon.png'), render(models[cannon.id].geo.geometry, models[cannon.id].texture, { yaw: 140, pitch: 18, size: 320 }));
+await writeFile(join(OUT, 'img', 'flags.png'), sheet(FLAGS.map((f) => render(models[f.id].geo.geometry, models[f.id].texture, { yaw: 60, pitch: 10, size: 240 })), { cols: 4, cell: 240 }));
 // All of them side by side, for the README.
 const lineupCell = 240;
-await writeFile(join(OUT, 'img', 'lineup.png'), sheet(creatures.map((m) => render(models[m.id].geo.geometry, models[m.id].texture, { yaw: 35, size: lineupCell, scale: 3.4, floor: true })), { cols: 5, cell: lineupCell, background: [24, 22, 48, 255] }));
+await writeFile(join(OUT, 'img', 'lineup.png'), sheet(creatures.map((m) => render(models[m.id].geo.geometry, models[m.id].texture, { yaw: 35, size: lineupCell, scale: 4.2, floor: true })), { cols: 5, cell: lineupCell, background: [22, 42, 72, 255] }));
 for (const item of items) await writeFile(join(OUT, 'img', 'items', `${item.id}.png`), upscale(item.icon, 4));
 await copyFile(join(RP, 'pack_icon.png'), join(OUT, 'img', 'icon.png'));
 await copyFile(join(RP, 'pack_icon.png'), join(OUT, 'favicon.png'));
@@ -75,6 +78,12 @@ function page(lang) {
       </article>`;
   }).join('');
 
+  const shipHtml = SHIPS.map((sh) => `
+      <article class="card">
+        <div class="ship"><img src="${up}img/ships/${sh.id}.png" alt="${esc(names[sh.id])}" loading="lazy" width="480" height="480"></div>
+        <div class="card-body"><h3>${esc(names[sh.id])}</h3><p>${esc(t.ships[sh.id])}</p></div>
+      </article>`).join('');
+
   const itemHtml = items.filter((i) => !i.hidden).map((i) => `
         <li><img src="${up}img/items/${i.id}.png" alt="" width="48" height="48"><span>${esc(itemName(L.locale, i))}</span></li>`).join('');
 
@@ -101,17 +110,17 @@ ${alternates}
 <style>
 :root {
   --bg: #eef0f6; --surface: #ffffff; --ink: #161a2c; --muted: #5a6078; --line: #d8dcea;
-  --accent: #2f6fd0; --accent-ink: #fff; --accent-2: #c0392b; --chip: #e4e8f4; --hero-from: #04050e; --hero-to: #2a2458;
+  --accent: #1e5a9a; --accent-ink: #fff; --accent-2: #b8262a; --chip: #e4e8f4; --hero-from: #1a2a5a; --hero-to: #c8506a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0c0e1a; --surface: #161a2c; --ink: #e8ecf8; --muted: #a0a8c4; --line: #2a3050;
-    --accent: #59d4ff; --accent-ink: #061018; --accent-2: #ff6a5a; --chip: #222844; --hero-from: #020308; --hero-to: #1c1840;
+    --accent: #f0b84a; --accent-ink: #1a1008; --accent-2: #ff6a5a; --chip: #222844; --hero-from: #0a1430; --hero-to: #6a2840;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0c0e1a; --surface: #161a2c; --ink: #e8ecf8; --muted: #a0a8c4; --line: #2a3050;
-  --accent: #59d4ff; --accent-ink: #061018; --accent-2: #ff6a5a; --chip: #222844; --hero-from: #020308; --hero-to: #1c1840;
+  --accent: #f0b84a; --accent-ink: #1a1008; --accent-2: #ff6a5a; --chip: #222844; --hero-from: #0a1430; --hero-to: #6a2840;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -146,19 +155,16 @@ h3.edition { margin: 18px 0 10px; font: 700 1.15rem/1.2 system-ui, -apple-system
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
 .portrait { aspect-ratio: 1; display: grid; place-items: center; }
-/* Each being in its own place: sky above, ground below. */
-.portrait { background: linear-gradient(180deg, #0e1230 0, #2a2a5a 70%, #5a5a6a 70%); }
-.lumen_knight .portrait, .dome_bot .portrait, .butler_bot .portrait { background: linear-gradient(180deg, #4a7ac8 0, #a8c8f0 70%, #5e9a3a 70%); }
-.shade_knight .portrait, .star_trooper .portrait, .battle_bot .portrait, .void_hunter .portrait { background: linear-gradient(180deg, #04050e 0, #1c1840 70%, #2e4a26 70%); }
-.grawl .portrait { background: linear-gradient(180deg, #2a5a3a 0, #6a9a5a 70%, #3a5a22 70%); }
-.dune_scavenger .portrait, .sand_raider .portrait, .slug_baron .portrait, .dune_strider .portrait { background: linear-gradient(180deg, #e88a4a 0, #f8d08a 70%, #d8b070 70%); }
-.swamp_sage .portrait { background: linear-gradient(180deg, #2a3a30 0, #5a7060 70%, #3a4a2a 70%); }
-.tree_kin .portrait { background: linear-gradient(180deg, #1a2a1a 0, #3a5a32 70%, #4a3a22 70%); }
-.pit_maw .portrait { background: linear-gradient(180deg, #0a0a0e 0, #2a2a30 70%, #4a4a4e 70%); }
+/* Each being in its own place: sky above, sand below. */
+.portrait { background: linear-gradient(180deg, #5a9ad8 0, #bcdcf0 70%, #e8d8a0 70%); }
+.skeleton_pirate .portrait { background: linear-gradient(180deg, #0a1430 0, #2a3a6a 70%, #a89a70 70%); }
+.pirate_parrot .portrait { background: linear-gradient(180deg, #2a6a3a 0, #8ac06a 70%, #5a8a3a 70%); }
+.ship { background: linear-gradient(180deg, #5a9ad8 0, #bcdcf0 62%, #2a5a8a 62%); }
+.ship img { width: 100%; height: auto; display: block; }
 .kind { font: 600 .75rem/1 system-ui, sans-serif; padding: 3px 8px; border-radius: 999px; vertical-align: middle; background: var(--chip); color: var(--muted); }
 .kind.hostile { background: #c0392b; color: #fff; }
 .kind.companion { background: #2f9a5a; color: #fff; }
-.speeder { display: block; margin: 0 auto 16px; max-width: 480px; width: 100%; }
+.showcase { display: block; margin: 0 auto 16px; max-width: 720px; width: 100%; }
 .card .meta { color: var(--muted); font-size: .95rem; }
 .card .drop { display: flex; align-items: center; gap: 8px; margin-bottom: 0; }
 .portrait img { width: 100%; height: auto; }
@@ -228,6 +234,13 @@ ${t.upgradeSteps.map((step) => `      <li>${step}</li>`).join('\n')}
     <p>${t.upgradeJava}</p>
   </section>
 
+  <section id="ships">
+    <h2>${esc(t.shipsTitle)}</h2>
+    <p class="lede">${esc(t.shipsLede)}</p>
+    <div class="grid">${shipHtml}
+    </div>
+  </section>
+
   <section id="beings">
     <h2>${esc(t.beingsTitle)}</h2>
     <p class="lede">${esc(t.beingsLede)}</p>
@@ -238,7 +251,8 @@ ${t.upgradeSteps.map((step) => `      <li>${step}</li>`).join('\n')}
   <section id="gear">
     <h2>${esc(t.gearTitle)}</h2>
     <p class="lede">${esc(t.gearLede)}</p>
-    <img class="speeder" src="${up}img/speeder.png" alt="${esc(names.speeder_bike)}" width="480" height="480" loading="lazy">
+    <img class="showcase" src="${up}img/flags.png" alt="" width="960" height="240" loading="lazy">
+    <img class="showcase" style="max-width:320px" src="${up}img/cannon.png" alt="${esc(names.cannon)}" width="320" height="320" loading="lazy">
     <div class="features">
 ${t.gear.map(([title, text]) => `      <div class="feature"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('\n')}
     </div>
@@ -282,9 +296,9 @@ function checkForUpdate() {
       if (!v || !v.version || v.version === PAGE_VERSION) return;
       // Reload once per new version: if the cached page is still the old one, don't loop.
       let tried = null;
-      try { tried = sessionStorage.getItem('star-knights-reloaded-for'); } catch {}
+      try { tried = sessionStorage.getItem('pirates-reloaded-for'); } catch {}
       if (tried === v.version) return;
-      try { sessionStorage.setItem('star-knights-reloaded-for', v.version); } catch {}
+      try { sessionStorage.setItem('pirates-reloaded-for', v.version); } catch {}
       reloading = true;
       location.reload();
     })

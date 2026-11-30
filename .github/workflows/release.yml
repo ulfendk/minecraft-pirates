@@ -43,12 +43,12 @@ jobs:
       - name: Unversioned copies (for the website's "latest" download links)
         run: |
           v=$(node -p "require('./package.json').version")
-          cp "dist/StarKnights-$v.mcaddon" dist/StarKnights.mcaddon
-          cp "dist/StarKnights_BP-$v.mcpack" dist/StarKnights_BP.mcpack
-          cp "dist/StarKnights_RP-$v.mcpack" dist/StarKnights_RP.mcpack
-          jar=$(ls java/build/libs/star-knights-fabric-*.jar | grep -v sources | head -1)
+          cp "dist/Pirates-$v.mcaddon" dist/Pirates.mcaddon
+          cp "dist/Pirates_BP-$v.mcpack" dist/Pirates_BP.mcpack
+          cp "dist/Pirates_RP-$v.mcpack" dist/Pirates_RP.mcpack
+          jar=$(ls java/build/libs/pirates-fabric-*.jar | grep -v sources | head -1)
           cp "$jar" dist/
-          cp "$jar" dist/StarKnights-fabric.jar
+          cp "$jar" dist/Pirates-fabric.jar
       - run: npm run preview
       - name: Release notes
         run: node tools/release-notes.mjs "$GITHUB_REF_NAME" > release-notes.md

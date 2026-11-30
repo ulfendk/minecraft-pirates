@@ -1,7 +1,7 @@
 // Zips build/ into installable files in dist/:
-//   StarKnights-<version>.mcaddon        (both packs; double-click to import)
-//   StarKnights_BP-<version>.mcpack      (behavior pack only)
-//   StarKnights_RP-<version>.mcpack      (resource pack only)
+//   Pirates-<version>.mcaddon        (both packs; double-click to import)
+//   Pirates_BP-<version>.mcpack      (behavior pack only)
+//   Pirates_RP-<version>.mcpack      (resource pack only)
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { zipSync } from 'fflate';

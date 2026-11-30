@@ -1,5 +1,5 @@
 # Builds the add-on on every push and pull request. The installable files are
-# attached to each run as the "StarKnights-<version>" artifact.
+# attached to each run as the "Pirates-<version>" artifact.
 name: build
 
 on:
@@ -35,7 +35,7 @@ jobs:
         run: npm run preview
       - uses: actions/upload-artifact@v7
         with:
-          name: StarKnights-${{ steps.version.outputs.version }}
+          name: Pirates-${{ steps.version.outputs.version }}
           path: dist/
           if-no-files-found: error
       - name: Build website
@@ -90,7 +90,7 @@ jobs:
         run: ./gradlew --no-daemon build runGameTest
       - uses: actions/upload-artifact@v7
         with:
-          name: StarKnights-fabric
+          name: Pirates-fabric
           path: java/build/libs/*.jar
           if-no-files-found: error
 
