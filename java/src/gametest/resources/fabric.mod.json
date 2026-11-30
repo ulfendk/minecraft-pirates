@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "pirates-test",
+	"version": "1.0.0",
+	"name": "Pirates tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"dk.ulfen.pirates.test.PirateGameTests"
+		],
+		"fabric-client-gametest": [
+			"dk.ulfen.pirates.test.PiratesClientGameTest"
+		]
+	},
+	"depends": {
+		"pirates": "*"
+	}
+}

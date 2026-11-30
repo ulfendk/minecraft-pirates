@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "pirates",
+	"version": "${version}",
+	"name": "Pirates",
+	"description": "Sailing ships with broadsides, cannons, cutlasses, flintlocks, hats, waving flags, pirate crews in camps and ships, a parrot for your shoulder and buried treasure.",
+	"authors": [
+		"ulfendk"
+	],
+	"contact": {
+		"homepage": "https://ulfendk.github.io/minecraft-pirates/",
+		"sources": "https://github.com/ulfendk/minecraft-pirates",
+		"issues": "https://github.com/ulfendk/minecraft-pirates/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/pirates/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dk.ulfen.pirates.Pirates"
+		],
+		"client": [
+			"dk.ulfen.pirates.client.PiratesClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": ">=5.5"
+	}
+}
